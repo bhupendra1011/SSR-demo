@@ -1,6 +1,6 @@
 ## React SSR Demo
 
-Three server-rendering strategies live side by side so you can compare how the response evolves from classic SSR to fully-streamed Suspense.
+Four server-rendering strategies live side by side so you can compare how the response evolves from classic SSR to fully-streamed Suspense, and understand Server vs Client Components.
 
 | Route | Technique | Key Idea |
 | ----- | --------- | -------- |

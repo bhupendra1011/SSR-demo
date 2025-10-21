@@ -75,6 +75,11 @@ export default function App() {
                             Suspense + streaming
                         </a>
                     </li>
+                    <li>
+                        <a style={styles.link} href="/hydration-demo">
+                            Hydration Demo (Server vs Client)
+                        </a>
+                    </li>
                 </ul>
                 {sharedContent}
             </div>

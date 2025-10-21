@@ -3,6 +3,7 @@ import React from 'react';
 import { renderToString, renderToStaticMarkup, renderToPipeableStream } from 'react-dom/server';
 import App from './components/App.js';
 import SuspenseStreamApp from './components/SuspenseStreamApp.js';
+import HydrationDemoApp from './components/hydration-demo/HydrationDemoApp.js';
 import {
     PlainShell,
     PlainReviews,
@@ -11,6 +12,9 @@ import {
 } from './components/PlainStreamSections.js';
 
 const app = express();
+
+// Serve static files from public directory (webpack output)
+app.use(express.static('public'));
 
 app.get('/', (req, res) => {
     console.log('➡️  GET / hit');
@@ -92,6 +96,20 @@ app.get('/render-suspense-stream', (req, res) => {
             }
         },
     });
+});
+
+app.get('/hydration-demo', (req, res) => {
+    console.log('➡️  GET /hydration-demo hit');
+    console.log('🎯 Demonstrating Server vs Client Components');
+    console.log('📦 Server components: NOT in bundle');
+    console.log('💧 Client components: Pre-rendered + bundled for hydration');
+
+    // Render the entire app on the server
+    // Server components are executed here and their output is included in HTML
+    // Client components are also pre-rendered, but marked for hydration
+    const appHTML = renderToString(<HydrationDemoApp />);
+
+    res.send(appHTML);
 });
 
 const PORT = 3005;
